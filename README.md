@@ -21,7 +21,7 @@ Release Date: 2026
 
 Convergent Archetype Framework (CAF) is a theoretical meta-model designed to aggregate multiple symbolic classification systems into a unified structure for compatibility and trait convergence analysis.
 
-This framework does not implement code.
+The v1.0 framework is theoretical; temporal.py provides an initial executable temporal aggregation prototype.
 
 It defines:
 
@@ -46,7 +46,7 @@ CAF is intended as a guiding architecture for researchers, model builders, and s
 - Native Totem Systems  
 - Egyptian Archetypes  
 
-All systems are treated as independent classifiers.
+Systems are separate classifiers, not necessarily statistically independent.
 
 ---
 
@@ -173,7 +173,7 @@ TCA(a, c, t) = Sum(w_d × s_d(a, c, t)) / Sum(w_d)
 
 where a is archetype, c is outcome category, t is time, and d ranges over eligible active domains. Scores s_d are bounded to [-1, 1]; nonnegative weights w_d are versioned and adjusted for shared information. Return unavailable if total active weight is zero. Report coverage and rule sensitivity alongside scores; neither constitutes predictive confidence.
 
-This is a proposed theoretical extension, not an implemented engine or a validated forecast.
+This is a proposed theoretical extension with a partial aggregation prototype, not a complete engine or validated forecast.
 
 ---
 
