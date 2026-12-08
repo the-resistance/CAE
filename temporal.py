@@ -10,13 +10,19 @@ import sys
 from collections import defaultdict
 from datetime import date
 
-def analyze(rows, threshold=0.25):
+def analyze(rows, threshold=0.25, start=None, end=None):
+    if (start is None) != (end is None) or (start is not None and start > end):
+        raise ValueError('invalid analysis window')
     if not math.isfinite(threshold) or not 0 < threshold <= 1:
         raise ValueError("threshold must be in (0,1]")
     groups = defaultdict(list)
     seen = set()
     for row in rows:
         day = date.fromisoformat(row["date"])
+        if start is not None and not start <= day <= end:
+            raise ValueError("date outside analysis window")
+        if any(not row[k].strip() for k in ("archetype", "category", "domain")):
+            raise ValueError("empty identifier")
         key = (row["archetype"], row["category"], day)
         identity = (*key, row["domain"])
         if identity in seen:
@@ -30,6 +36,9 @@ def analyze(rows, threshold=0.25):
         groups[key].append((score, weight))
     series = defaultdict(dict)
     for (archetype, category, day), values in groups.items():
+        scale = max(w for _, w in values)
+        if scale:
+            values = [(s, w/scale) for s,w in values]
         total = math.fsum(w for _, w in values)
         if total:
             series[(archetype, category)][day] = math.fsum(s*w for s,w in values)/total
@@ -45,9 +54,11 @@ def analyze(rows, threshold=0.25):
             else:
                 streak = 0
             previous = day
-        span = (max(days)-min(days)).days+1
+        first, last = (start, end) if start is not None else (min(days), max(days))
+        span = (last-first).days+1
+        quantiles = statistics.quantiles(scores, n=4, method='inclusive') if len(scores)>1 else scores*3
         output.append(dict(archetype=archetype, category=category,
-            start=str(min(days)), end=str(max(days)), observed_days=len(days),
+            start=str(first), end=str(last), quartiles=quantiles, observed_days=len(days),
             missing_days=span-len(days), mean=statistics.mean(scores),
             variance=statistics.pvariance(scores),
             favorable_fraction=sum(s>=threshold for s in scores)/len(scores),
