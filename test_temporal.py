@@ -10,7 +10,9 @@ class TemporalTests(unittest.TestCase):
     def test_weighted(self):
         r=analyze([row("2026-01-01",1,3),row("2026-01-01",-1,1,"vedic")])[0]
         self.assertAlmostEqual(r["mean"],0.5)
-        self.assertEqual(r["quartiles"],[0.5]*3)
+        self.assertEqual(len(r["quartiles"]), 3)
+        for q in r["quartiles"]:
+            self.assertAlmostEqual(q, 0.5, delta=1e-12)
     def test_distribution(self):
         r=analyze([row("2026-01-01",1),row("2026-01-02",1),row("2026-01-04",-1)],start=date(2025,12,31),end=date(2026,1,5))[0]
         self.assertAlmostEqual(r["mean"],1/3)
