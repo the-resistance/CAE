@@ -154,6 +154,29 @@ This phase will improve:
 
 ---
 
+## v1.2.0 — Temporal Convergence Analysis (Proposed)
+
+Extend CAF with a time-indexed symbolic scoring layer without replacing the existing compatibility model.
+
+- Define reproducible daily domain scores by archetype and outcome category (romantic, sexual, financial, professional).
+- Record ephemeris source, time standard, calendar conventions, rule version, aspect tolerances and weights.
+- Normalize signed scores to a common scale, with missing domains excluded and coverage reported separately.
+- Distinguish static archetype traits from dynamic temporal inputs; do not fabricate temporal rules for systems without them.
+- Account for shared inputs and correlated domains, particularly Western and Vedic astrology; agreement is not necessarily independent evidence.
+- Compute a 100-year baseline of means, quantiles, variance, favorable-day frequency, streak duration and cross-archetype disparities using identical sampling and thresholds.
+- Test sensitivity to weighting, thresholds, calendar boundaries and correlated inputs.
+- Keep symbolic favorability distinct from observed outcome probability. Empirical validation requires consented outcome data, preregistered hypotheses, controls, held-out evaluation and correction for multiple comparisons.
+
+Conceptual temporal score:
+
+TCA(a, c, t) = Sum(w_d × s_d(a, c, t)) / Sum(w_d)
+
+where a is archetype, c is outcome category, t is time, and d ranges over eligible active domains. Scores s_d are bounded to [-1, 1]; nonnegative weights w_d are versioned and adjusted for shared information. Return unavailable if total active weight is zero. Report coverage and rule sensitivity alongside scores; neither constitutes predictive confidence.
+
+This is a proposed theoretical extension, not an implemented engine or a validated forecast.
+
+---
+
 ## v2.0.0 — Convergence Optimization Phase
 
 - Cross-text consensus weighting
