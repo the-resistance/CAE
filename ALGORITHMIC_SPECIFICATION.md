@@ -108,6 +108,8 @@ CompatibilityScore and ConfidenceScore remain independent outputs.
 
 # 7. Tier Classification
 
+For normalized compatibility scores on the 0–10 scale, multiply by 10 before applying tiers. Use continuous lower-inclusive boundaries (e.g. 80 ≤ score < 90). Raw sums are not tiered without normalization.
+
 90–100: Structural Convergence  
 80–89: Strong Alignment  
 70–79: Viable Alignment  
