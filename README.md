@@ -35,6 +35,51 @@ CAF is intended as a guiding architecture for researchers, model builders, and s
 
 ---
 
+## What does CAF do?
+
+In plain language, CAF compares the traits and compatibility ratings assigned by different symbolic traditions. It puts their scores on a common scale and measures where they agree or disagree. Its temporal extension also examines how supplied daily scores vary over time, allowing researchers to compare patterns across archetypes and categories.
+
+The goal is to make these comparisons transparent, repeatable and testable, rather than relying on isolated interpretations. Symbolic agreement is not proof of real-world compatibility or future events.
+
+## Repository guide
+
+| File | Purpose |
+| --- | --- |
+| `README.md` | Project overview, current capabilities and roadmap. |
+| `ALGORITHMIC_SPECIFICATION.md` | Mathematical scoring rules, normalization and compatibility tiers. |
+| `TRAIT_MAPPING_STANDARD.md` | Common trait categories for comparing different symbolic systems. |
+| `WEIGHTING_PHILOSOPHY.md` | Principles for assigning relative influence to each system. |
+| `WHITEPAPER.md` | Theoretical rationale and research context. |
+| `temporal.py` | Executable prototype that combines supplied daily scores and calculates distributions, quartiles, missing days and favorable streaks. |
+| `test_temporal.py` | Automated regression tests for aggregation, validation and numerical stability. |
+| `.github/workflows/tests.yml` | Runs the regression suite on Python 3.11, 3.12 and 3.13. |
+| `LICENSE` | MIT license. |
+
+## Quick start
+
+Python 3.11 or later; no third-party dependencies for the current prototype.
+
+```sh
+python -m unittest discover -v
+python temporal.py input.csv
+```
+
+Example input CSV (illustrative scores, not actual forecasts):
+
+```csv
+date,archetype,category,domain,score,weight
+2026-01-01,Virgo,romantic,western,0.6,1
+2026-01-01,Virgo,romantic,vedic,0.2,1
+```
+
+The program returns JSON summaries of supplied scores. It does not yet generate planetary positions or symbolic scores itself.
+
+## Implementation status
+
+The temporal aggregation prototype and its five regression tests are implemented; the corrected suite passed on Python 3.11, 3.12 and 3.13. Full domain coverage, cross-archetype comparisons, versioned rule execution, ephemeris integration and century-scale pipeline verification remain planned. The original compatibility framework remains a theoretical specification.
+
+---
+
 # Systems Included (v1.0)
 
 - Western Astrology  
@@ -54,7 +99,7 @@ Systems are separate classifiers, not necessarily statistically independent.
 
 ## 1. Domain Independence Principle
 
-Each symbolic system functions independently.  
+Each symbolic system is modeled separately; shared inputs and statistical dependence must be considered.  
 No domain is assumed superior.
 
 Each produces:
@@ -96,7 +141,7 @@ Sum(DomainScore × DomainWeight)
 
 ## 4. Multi-System Alignment Theory (MSA)
 
-If multiple independent systems attribute the same trait, reinforcement increases.
+If multiple systems attribute the same trait, symbolic agreement increases; correlated systems do not constitute independent evidence.
 
 TraitStrength =  
 SupportingSystems / ActiveSystems
