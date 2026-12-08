@@ -38,13 +38,13 @@ CAF rests on four principles:
 3. Multi-System Alignment Theory (MSA)  
 4. Confidence Separation  
 
-Each domain functions as an independent classifier.
+Each domain functions as a separate classifier; statistical independence is not assumed.
 
 ---
 
 # Multi-System Alignment Theory (MSA)
 
-If multiple independent systems attribute the same trait to an individual, the likelihood of reinforced archetypal expression increases.
+If multiple independent systems attribute the same trait to an individual, the symbolic agreement index increases; this does not establish real-world likelihood.
 
 TraitStrength = SupportingDomains / ActiveDomains
 
